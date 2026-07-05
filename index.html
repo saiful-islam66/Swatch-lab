@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swatch Lab — Color Palette &amp; Accessibility Studio</title>
+<meta name="description" content="Generate color palettes and check their WCAG contrast accessibility, entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ribbon" id="ribbon" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Color palette &amp; accessibility studio</p>
+    <h1>Swatch Lab</h1>
+    <p class="tagline">Pick a color, build a harmony, then find out if anyone can actually read it.</p>
+    <div class="hero-actions">
+      <button id="infoBtn" class="btn-ghost" type="button">How this works</button>
+      <button id="themeToggle" class="btn-ghost" type="button" aria-pressed="false">🌙 Dark mode</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="card controls" aria-labelledby="controls-heading">
+    <h2 id="controls-heading" class="section-heading">1. Choose a base color</h2>
+    <div class="control-row">
+      <label for="baseColor">Base color</label>
+      <div class="color-input-group">
+        <input type="color" id="baseColor" value="#2D2A6E" aria-label="Pick base color">
+        <input type="text" id="baseHex" value="#2D2A6E" maxlength="7" spellcheck="false" aria-label="Base color hex code">
+      </div>
+      <button id="randomBtn" class="btn-secondary" type="button">Shuffle</button>
+    </div>
+
+    <div class="control-row">
+      <span class="control-label">Harmony rule</span>
+      <div class="harmony-picker" id="harmonyPicker" role="group" aria-label="Choose harmony rule">
+        <button data-mode="complementary" class="harmony-btn active" type="button">Complementary</button>
+        <button data-mode="analogous" class="harmony-btn" type="button">Analogous</button>
+        <button data-mode="triadic" class="harmony-btn" type="button">Triadic</button>
+        <button data-mode="monochrome" class="harmony-btn" type="button">Monochrome</button>
+        <button data-mode="shades" class="harmony-btn" type="button">Shades</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="palette-section" aria-labelledby="palette-heading">
+    <div class="palette-heading-row">
+      <h2 id="palette-heading" class="section-heading">2. Your palette</h2>
+      <button id="exportBtn" class="btn-secondary" type="button">Export as CSS</button>
+    </div>
+    <p class="hint">Click a chip to copy its hex code.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card contrast" aria-labelledby="contrast-heading">
+    <h2 id="contrast-heading" class="section-heading">3. Check accessibility</h2>
+    <div class="contrast-controls">
+      <div class="select-group">
+        <label for="fgSelect">Text color</label>
+        <select id="fgSelect"></select>
+      </div>
+      <div class="select-group">
+        <label for="bgSelect">Background color</label>
+        <select id="bgSelect"></select>
+      </div>
+    </div>
+
+    <div class="contrast-result">
+      <div class="ratio-display">
+        <span id="ratioNumber">—</span>
+        <span class="ratio-label">contrast ratio</span>
+      </div>
+      <div class="badges" id="badges"></div>
+    </div>
+
+    <div class="preview-card" id="previewCard">
+      <p class="preview-eyebrow" id="previewEyebrow">Live preview</p>
+      <h3 id="previewHeading">The quick brown fox</h3>
+      <p id="previewBody">jumps over the lazy dog. This paragraph shows how body text actually reads with the two colors you picked above.</p>
+      <button id="previewBtn" class="preview-btn" type="button">Sample button</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+</footer>
+
+<div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeInfo" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">About this tool</p>
+    <h2 id="infoTitle">How Swatch Lab works</h2>
+
+    <h3>1. Pick a base color</h3>
+    <p>Use the color picker or type a hex code. Every palette is generated from this one starting color.</p>
+
+    <h3>2. Choose a harmony rule</h3>
+    <p>These are classic color-theory relationships:</p>
+    <ul>
+      <li><strong>Complementary</strong> — your color plus its opposite on the color wheel, for high contrast pairings.</li>
+      <li><strong>Analogous</strong> — neighboring hues, for a calm, cohesive look.</li>
+      <li><strong>Triadic</strong> — three hues spaced evenly around the wheel, for balanced variety.</li>
+      <li><strong>Monochrome</strong> — one hue at different lightness levels.</li>
+      <li><strong>Shades</strong> — one hue moving from tint to shade, with saturation easing too.</li>
+    </ul>
+
+    <h3>3. Check contrast</h3>
+    <p>Pick any two colors from your palette as a text/background pair. The tool calculates the WCAG contrast ratio using the official relative luminance formula, then tells you which standards it passes:</p>
+    <ul>
+      <li><strong>AA, normal text</strong> — needs at least 4.5:1. The minimum most sites should hit.</li>
+      <li><strong>AA, large text</strong> — needs at least 3:1. Applies to text 18pt+, or 14pt+ bold.</li>
+      <li><strong>AAA, normal text</strong> — needs at least 7:1. A stricter, "enhanced" standard.</li>
+      <li><strong>AAA, large text</strong> — needs at least 4.5:1.</li>
+    </ul>
+    <p>The live preview card shows your pairing in use, so you can judge readability with your own eyes too, not just the number.</p>
+
+    <h3>Tips</h3>
+    <ul>
+      <li>Click any chip to copy its hex code to your clipboard.</li>
+      <li>Try "Shuffle" if you want inspiration rather than a specific starting color.</li>
+      <li>A high contrast ratio doesn't guarantee good design — pair the numbers with your own judgment.</li>
+      <li>Use "Export as CSS" to copy your palette as ready-to-paste CSS custom properties.</li>
+      <li>Use "Dark mode" to preview the app itself against a dark background — it doesn't affect your generated palette.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
